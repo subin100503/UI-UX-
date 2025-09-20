@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Microinteractions: Star Rating & Submission</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Microinteractions Demo</h1>
+
+  <!-- A: Star Rating Widget (5 stars only) -->
+  <section>
+    <h2>A: Star Rating Widget</h2>
+    <div id="starRating" 
+         role="slider" 
+         aria-label="Star rating"
+         aria-valuemin="1" 
+         aria-valuemax="5" 
+         aria-valuenow="0" 
+         aria-valuetext="Not rated"
+         tabindex="0"
+         class="star-widget">
+      <div class="stars">
+        <span data-value="1" aria-label="1 star"></span>
+        <span data-value="2" aria-label="2 stars"></span>
+        <span data-value="3" aria-label="3 stars"></span>
+        <span data-value="4" aria-label="4 stars"></span>
+        <span data-value="5" aria-label="5 stars"></span>
+      </div>
+    </div>
+    <p id="ratingOutput">Current rating: Not rated</p>
+  </section>
+
+  <!-- B: Rating Submission with Animated Summary + Confetti -->
+  <section>
+    <h2>B: Rating Submission</h2>
+    <div class="card" role="region" aria-labelledby="summaryTitle">
+      <div class="left">
+        <div id="summaryTitle" class="title">Product Rating</div>
+
+        <div class="big-score">
+          <div class="avg" id="avgDisplay">4.2</div>
+          <div class="max">
+            <div id="avgText">4.2 out of 5</div>
+            <div class="muted small" id="totalDisplay">120 reviews</div>
+          </div>
+        </div>
+
+        <div class="submit-area">
+          <label for="ratingSelect" class="muted">Your rating</label>
+          <select id="ratingSelect" aria-label="Select rating">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+          </select>
+          <button class="btn" id="submitBtn">Submit</button>
+        </div>
+
+        <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+      </div>
+
+      <div class="right">
+        <div class="histogram">
+          <div class="bar-row"><span>5★</span><div class="bar-track"><div class="bar-fill" id="bar5"></div></div><span id="count5">84</span></div>
+          <div class="bar-row"><span>4★</span><div class="bar-track"><div class="bar-fill" id="bar4"></div></div><span id="count4">14</span></div>
+          <div class="bar-row"><span>3★</span><div class="bar-track"><div class="bar-fill" id="bar3"></div></div><span id="count3">10</span></div>
+          <div class="bar-row"><span>2★</span><div class="bar-track"><div class="bar-fill" id="bar2"></div></div><span id="count2">7</span></div>
+          <div class="bar-row"><span>1★</span><div class="bar-track"><div class="bar-fill" id="bar1"></div></div><span id="count1">5</span></div>
+        </div>
+      </div>
+    </div>
+    <canvas id="confettiCanvas" class="confetti"></canvas>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
